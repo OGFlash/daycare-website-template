@@ -1,0 +1,29 @@
+{
+  "name": "infrastructure",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc --noEmit",
+    "cdk": "cdk",
+    "diff": "cdk diff --profile $(node -e \"const c=require('./client.config'); console.log(c.clientConfig.awsProfile)\")",
+    "deploy": "cdk deploy --all --require-approval never --profile $(node -e \"const c=require('./client.config'); console.log(c.clientConfig.awsProfile)\")",
+    "destroy": "cdk destroy --all --profile $(node -e \"const c=require('./client.config'); console.log(c.clientConfig.awsProfile)\")",
+    "synth": "cdk synth"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@aws-cdk/aws-apigatewayv2-integrations-alpha": "^2.114.1-alpha.0",
+    "aws-cdk-lib": "^2.253.1",
+    "constructs": "^10.6.0",
+    "source-map-support": "^0.5.21"
+  },
+  "devDependencies": {
+    "@types/node": "^25.6.2",
+    "aws-cdk": "^2.1121.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.3"
+  }
+}
